@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jira Worklog Tracker - Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options">
+  <div class="options-container">
+    <header class="options-header">
+      <h1>Jira Worklog Tracker</h1>
+      <p>Configure your Jira credentials</p>
+    </header>
+
+    <form id="settings-form" class="settings-form">
+      <div class="form-group">
+        <label for="jira-url">Jira Base URL</label>
+        <input type="url" id="jira-url" placeholder="https://company.atlassian.net" required>
+        <span class="hint">Your Atlassian instance URL</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@company.com" required>
+        <span class="hint">Your Atlassian account email</span>
+      </div>
+
+      <div class="form-group">
+        <label for="api-token">API Token</label>
+        <input type="password" id="api-token" placeholder="Your Jira API token" required>
+        <span class="hint">Generate at <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank">Atlassian API Tokens</a></span>
+      </div>
+
+      <div class="form-group">
+        <label for="refresh-rate">Auto-refresh interval</label>
+        <select id="refresh-rate">
+          <option value="5">Every 5 minutes</option>
+          <option value="10">Every 10 minutes</option>
+          <option value="15" selected>Every 15 minutes</option>
+          <option value="30">Every 30 minutes</option>
+          <option value="60">Every hour</option>
+        </select>
+        <span class="hint">How often to update the badge on the icon</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+        <button type="button" id="test-btn" class="btn btn-secondary">Test Connection</button>
+      </div>
+
+      <div id="message" class="message hidden"></div>
+    </form>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

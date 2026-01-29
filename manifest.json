@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "Jira Worklog Tracker",
+  "version": "1.0.0",
+  "description": "Track your Jira worklogs and display total hours on the browser icon.",
+  
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jira-worklog-tracker@yourdomain.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "disclosure_text": "This extension does not collect any user data."
+      }
+    }
+  },
+
+  "permissions": [
+    "storage",
+    "alarms",
+    "activeTab",
+    "https://*.atlassian.net/*"
+  ],
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png"
+    }
+  },
+
+  "icons": {
+    "48": "icons/icon-48.png"
+  }
+}
